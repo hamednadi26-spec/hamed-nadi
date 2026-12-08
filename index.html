@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Nadi Design + Build: home design, building permits and construction.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8D3F2'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='40' text-anchor='middle' fill='%233D3A55'%3EN%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Nadi Design + Build</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: gallery-poster architecture. Cobalt hero with a self-building isometric house, arched service panels, colour-field sections. Single committed look. */
+:root{--ink:#3D3A55;--cobalt:#C8D3F2;--chalk:#FBF8F4;--blush:#F6D9D3;--flame:#F5BFA6;--lilac:#DFD8F3;--sage:#D5E5DA;--accent:#6E66A3;
+--display:'Italiana','Didot',serif;--body:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--chalk);color:var(--ink);font:16px/1.65 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--cobalt);color:var(--ink);z-index:9}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cobalt);z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+.logo{font:30px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;color:inherit}
+.logo small{display:block;font:500 9px var(--body);letter-spacing:.5em;margin-top:4px;color:var(--ink)}
+nav{display:flex;gap:6px 22px;flex-wrap:wrap}nav a{color:inherit;text-decoration:none;font-size:14px;border-bottom:1px solid transparent}nav a:hover{border-color:var(--flame)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(44px,7vw,92px)}h3{font-size:36px}p{margin:0;max-width:58ch}
+section{padding-block:110px;scroll-margin-top:60px}
+.hero{background:var(--cobalt);color:var(--ink);overflow:hidden}
+.hero .wrap{padding-block:40px 56px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.hero .wrap>*{min-width:0}
+h1{font-size:clamp(60px,9vw,128px);line-height:.94}h1 em{display:block;font-style:normal;color:var(--accent)}h1 em+em{color:#9A5F68}
+.stack{display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+canvas{width:100%;aspect-ratio:1;display:block}
+.scrub{display:grid;gap:6px;font-size:13px}.scrub input{width:100%;accent-color:var(--accent)}
+.scrub div{display:flex;justify-content:space-between}
+.btn{font:700 14px var(--body);padding:16px 30px;border-radius:99px;border:1px solid var(--flame);background:var(--flame);color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn.ghost{background:none;border-color:currentColor;color:inherit}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.services article{border-radius:999px 999px 0 0;padding:0 28px 34px;display:flex;flex-direction:column;gap:14px;background:var(--blush)}
+.services article:nth-child(2){background:var(--cobalt);color:var(--ink);margin-top:48px}.services article:nth-child(2) li{border-color:#3d3a5530}
+.services article:nth-child(3){background:var(--lilac)}
+.services svg{width:100%;height:auto;margin-bottom:6px}
+ul{margin:0;padding:0;list-style:none}li{padding:9px 0;border-top:1px solid #3d3a5530;font-size:14px}
+.band{background:var(--sage)}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:56px}.split>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:500 14px var(--body);padding:11px 18px;border-radius:99px;border:1px solid #3d3a5540;background:none;color:inherit;cursor:pointer}
+.chip:hover{border-color:var(--ink)}.chip[aria-pressed="true"]{background:var(--chalk);border-color:var(--ink);color:var(--ink)}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;width:100%}
+select,input:not([type=range]),textarea{font:400 16px var(--body);padding:12px 0;border:0;border-bottom:1px solid currentColor;background:transparent;color:inherit;border-radius:0;width:100%}
+option{color:#3D3A55;background:#fff}
+.result{align-self:start;background:var(--cobalt);color:var(--ink);padding:64px 36px 40px;border-radius:999px 999px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.verdict{font:clamp(42px,5vw,64px)/1 var(--display);color:var(--accent);margin-top:40px}
+.fine{font-size:12px;opacity:.78}.fine a{color:inherit}
+ol.steps{list-style:none;margin:60px 0 0;padding:0}
+ol.steps li{display:grid;grid-template-columns:110px 1fr 1.4fr;gap:20px;align-items:center;padding:30px 20px;transition:background .25s,padding .25s}
+ol.steps li:hover{background:var(--blush);padding-left:36px}
+ol.steps b{font:400 70px/1 var(--display);color:var(--accent)}ol.steps p{font-size:16px}
+.faq{background:var(--lilac)}footer{border-top:1px solid #3d3a5520}
+details{border-top:1px solid var(--ink);padding:24px 0}summary{cursor:pointer;font:28px var(--display)}details p{margin-top:10px}
+.start{background:var(--blush)}form{display:grid;gap:18px;width:100%}
+.note{background:var(--chalk);padding:34px;align-self:center;transform:rotate(1.2deg);box-shadow:14px 14px 0 var(--cobalt);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 var(--body);margin:0}
+footer{background:var(--lilac);padding-block:70px 30px;text-align:center}
+.giant{font:clamp(90px,27vw,360px)/.85 var(--display);letter-spacing:.06em;color:var(--accent)}
+@media(max-width:860px){.hero .wrap,.services,.split{grid-template-columns:1fr}.services article:nth-child(2){margin-top:0}.services{max-width:420px;margin-inline:auto}section{padding-block:70px}ol.steps li{grid-template-columns:60px 1fr}ol.steps p{grid-column:2}ol.steps b{font-size:46px}.result{border-radius:180px 180px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,ol.steps li{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="logo" href="#top">Nadi<small>Design + Build</small></a>
+<nav><a href="#services">Services</a><a href="#permits">Permit check</a><a href="#process">Process</a><a href="#faq">Questions</a><a href="#start">Start a project</a></nav></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div class="stack">
+  <h1>Dream it.<em>Permit it.</em><em>Build it.</em></h1>
+  <p>Nadi Design + Build takes your home from first sketch through city approval to the final walkthrough, with one team responsible for all of it.</p>
+  <div class="row"><a class="btn" href="#start">Start your project</a><a class="btn ghost" href="#permits">Do I need a permit?</a></div>
+ </div>
+ <div><canvas id="house" role="img" aria-label="Illustration of a house going from sketch to finished build"></canvas>
+  <label class="scrub">Drag to build the house<input type="range" id="stage" min="0" max="100" value="100"><div><span>Sketch</span><span>Permit</span><span>Built</span></div></label></div>
+</div></div>
+<section id="services"><div class="wrap">
+ <h2>Three crafts.<br>One team.</h2>
+ <div class="services">
+  <article><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="105" r="55" fill="#F5BFA6"/><g fill="none" stroke="#3D3A55"><path d="M45 160V105a55 55 0 01110 0v55M72 160v-55a28 28 0 0156 0v55M20 160h160M100 30v130"/><circle cx="100" cy="105" r="75" stroke-dasharray="2 5"/></g></svg><h3>Design</h3><p>Plans shaped around how you live, your lot and your budget.</p><ul><li>Site measure and as-built drawings</li><li>Concept layouts and 3D views</li><li>Interior design and finish selection</li><li>Construction drawings</li></ul></article>
+  <article><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#3D3A55"><path d="M40 55h120v105H40zM40 105h70v55M110 55v28M30 175h140M30 169v12M170 169v12"/></g><circle cx="138" cy="122" r="34" fill="none" stroke="#D98E78" stroke-width="4"/><path d="M122 122l11 11 21-23" fill="none" stroke="#D98E78" stroke-width="5"/></svg><h3>Permitting</h3><p>We prepare the application and answer the city's comments.</p><ul><li>Zoning review</li><li>Building permit applications</li><li>Committee of Adjustment (minor variances)</li><li>Coordination with engineers</li></ul></article>
+  <article><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M35 160v-45h45v45z" fill="#3D3A55"/><path d="M80 160V75h50v85z" fill="#AEBBE8"/><path d="M130 160v-60h35v60z" fill="#F5BFA6"/><path d="M74 75l31-34 31 34z" fill="#F6D9D3"/><path d="M20 160h160" stroke="#3D3A55"/></svg><h3>Build</h3><p>Managed construction with a written scope and regular updates.</p><ul><li>Additions and second storeys</li><li>Basement suites and secondary units</li><li>Kitchens, bathrooms, full renovations</li><li>Decks and garden suites</li></ul></article>
+ </div>
+</div></section>
+
+<section id="permits" class="band"><div class="wrap split">
+ <div class="stack">
+  <h2>Do I need a permit?</h2>
+  <p>Tap your project for a quick answer based on City of Toronto guidance.</p>
+  <div class="chips" id="job" role="group" aria-label="Your project"></div>
+  <label>Building type, for city review time<select id="type">
+   <option value="10">House with no unit above another</option><option value="15">Other small building (including stacked units)</option><option value="20">Large building</option><option value="30">Complex building</option></select></label>
+ </div>
+ <div class="result" aria-live="polite">
+  <div class="verdict" id="verdict"></div><p id="why"></p>
+  <p id="days"></p>
+  <p class="fine">General guidance only. Zoning rules still apply when no permit is needed, and other municipalities may differ. Review periods are Ontario Building Code timelines for a complete application; revisions add time. <a href="https://www.toronto.ca/services-payments/building-construction/apply-for-building-permit/when-do-i-need-a-building-permit/">City of Toronto permit list</a></p>
+ </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <h2>How a project runs</h2>
+ <ol class="steps">
+  <li><b>1</b><h3>Consult</h3><p>We visit, listen and talk openly about scope and budget.</p></li>
+  <li><b>2</b><h3>Design</h3><p>We measure, draw options and refine one with you.</p></li>
+  <li><b>3</b><h3>Permit</h3><p>We check zoning, submit the application and respond to the examiner.</p></li>
+  <li><b>4</b><h3>Build</h3><p>We schedule trades, book inspections and keep you updated.</p></li>
+  <li><b>5</b><h3>Hand over</h3><p>We walk through the finished work together and close out the punch list.</p></li>
+ </ol>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+ <h2 style="margin-bottom:20px">Common questions</h2>
+ <details><summary>Can you take over if I already have drawings?</summary><p>Send them over. We review them for completeness and zoning before quoting the permit or build work.</p></details>
+ <details><summary>What if my design does not meet zoning?</summary><p>We can adjust the design, or apply to the Committee of Adjustment for a minor variance. Approval is not guaranteed and adds time.</p></details>
+ <details><summary>Do I have to hire you for all three stages?</summary><p>No. You can start with design or permitting and decide about construction later.</p></details>
+ <details><summary>Is finishing my basement permit-free?</summary><p>Only if there are no structural changes, no second unit and no new plumbing. Other changes, such as heating or a new entrance, also need a permit.</p></details>
+</div></section>
+
+<section id="start" class="start"><div class="wrap split">
+ <div class="stack"><h2>Tell us about your project</h2><p>Fill this in to create a short project summary you can copy and send to us.</p>
+  <form id="f" style="width:100%">
+   <label>Name<input id="n" required></label>
+   <label>Neighbourhood or city<input id="c" required></label>
+   <label>Project<input id="p" placeholder="Rear addition and new kitchen" required></label>
+   <label>Budget range<select id="b"><option>Not sure yet</option><option>Under $50,000</option><option>$50,000 to $150,000</option><option>$150,000 to $400,000</option><option>Over $400,000</option></select></label>
+   <label>Anything else<textarea id="m" rows="3"></textarea></label>
+   <button class="btn">Create my summary</button>
+  </form></div>
+ <div class="note"><h3>Your summary</h3><pre id="out">It will appear here.</pre><button class="btn ghost" id="copy" type="button" hidden>Copy summary</button><p class="fine">Nothing is sent from this page.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="giant">NADI</div><p style="margin:24px auto;font:30px var(--display)">Design + Build</p><p class="fine" style="margin:auto">Phone, email and service area to be added.</p></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const Y='Permit required',N='No permit needed',M='It depends';
+const jobs=[
+['Home addition or second storey',Y,'Additions to existing buildings need a building permit.'],
+['New house or building',Y,'New construction needs a building permit.'],
+['Removing or adding a wall',Y,'Structural or material alterations need a permit.'],
+['New or larger window or door',Y,'Adding or enlarging openings needs a permit.'],
+['Same-size window or door swap in a house',N,'Applies to detached, semi and row houses if size, location and support stay the same and no new exit is created.'],
+['Basement second suite',Y,'Creating a second unit needs a permit.'],
+['Finishing a basement',M,'No permit if there are no structural changes, no second unit and no new plumbing. Heating changes, excavation or a new entrance also need one.'],
+['Deck',M,'Needed if more than 60 cm above ground, or covered. An uncovered deck at 60 cm or lower is generally exempt if it is not a required exit.'],
+['Shed',M,'A one-storey detached storage shed of 15 m² or less with no plumbing is exempt. Larger sheds need a permit.'],
+['Kitchen cabinets and millwork',N,'Cabinetry alone is exempt. Moving walls or changing plumbing or heating systems needs a permit.'],
+['Re-roofing',N,'No permit if there is no structural work.'],
+['Demolition, full or partial',Y,'Demolishing all or part of a building needs a permit.']];
+let pick=0;
+jobs.forEach((j,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=j[0];b.onclick=()=>{pick=i;check()};$('job').append(b)});
+function check(){const j=jobs[pick];[...$('job').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));$('verdict').textContent=j[1];$('why').textContent=j[2];$('days').textContent=j[1]===N?'':'If a permit applies, the city’s initial review period is '+$('type').value+' business days.'}
+$('type').onchange=check;check();
+$('f').onsubmit=e=>{e.preventDefault();$('out').textContent=`Project enquiry for Nadi Design + Build\n\nName: ${$('n').value}\nLocation: ${$('c').value}\nProject: ${$('p').value}\nBudget: ${$('b').value}\nNotes: ${$('m').value||'None'}`;$('copy').hidden=false;$('copy').textContent='Copy summary'};
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('copy').textContent='Copied').catch(()=>{getSelection().selectAllChildren($('out'));$('copy').textContent='Selected, now copy'});
+
+/* isometric house: sketch lines, then permit dimensions, then colour */
+const cv=$('house'),x=cv.getContext('2d');
+const P=(a,b,c)=>[300+(a-b)*.866*1.0,360+(a+b)*.5-c];
+const clamp=v=>Math.max(0,Math.min(1,v));
+function box(a,b,c,w,d,h){return[
+ [[P(a,b+d,c),P(a+w,b+d,c),P(a+w,b+d,c+h),P(a,b+d,c+h)],'L'],
+ [[P(a+w,b,c),P(a+w,b+d,c),P(a+w,b+d,c+h),P(a+w,b,c+h)],'R'],
+ [[P(a,b,c+h),P(a+w,b,c+h),P(a+w,b+d,c+h),P(a,b+d,c+h)],'T']]}
+const faces=[];
+const add=(list,cols)=>list.forEach(([p,k])=>faces.push([p,cols[k]]));
+add(box(-150,-130,-24,310,290,24),{L:'#C3B9E6',R:'#B0A5D9',T:'#E6E0F7'});
+add(box(-110,-100,0,160,170,130),{L:'#F8DDD4',R:'#EBC3B8',T:'#FCEBE5'});
+faces.push([[P(50,-100,130),P(50,70,130),P(50,-15,215)],'#EBC3B8']);
+faces.push([[P(-110,-100,130),P(50,-100,130),P(50,-15,215),P(-110,-15,215)],'#DDA094']);
+faces.push([[P(-110,70,130),P(50,70,130),P(50,-15,215),P(-110,-15,215)],'#F5BFA6']);
+add(box(50,-40,0,80,130,90),{L:'#FBF8F4',R:'#E2DDE8',T:'#8D88AD'});
+const front=(a0,a1,c0,c1,b,col)=>faces.push([[P(a0,b,c0),P(a1,b,c0),P(a1,b,c1),P(a0,b,c1)],col]);
+front(-92,-52,55,105,70,'#8D88AD');front(-30,10,0,78,70,'#9FB4A8');front(62,118,8,72,90,'#FBE6B0');
+const side=(b0,b1,c0,c1,a,col)=>faces.push([[P(a,b0,c0),P(a,b1,c0),P(a,b1,c1),P(a,b0,c1)],col]);
+side(-15,55,15,68,130,'#FBE6B0');side(-85,-60,60,105,50,'#8D88AD');
+function path(p){x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath()}
+function render(v){
+ const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||500;cv.width=cv.height=w*r;x.setTransform(w*r/600,0,0,w*r/600,0,0);
+ x.fillStyle='#F5BFA6';x.globalAlpha=clamp((v-55)/45);x.beginPath();x.arc(440,150,70,0,7);x.fill();x.globalAlpha=1;
+ x.strokeStyle='#3d3a5514';x.lineWidth=1;for(let i=0;i<=600;i+=30){x.beginPath();x.moveTo(i,0);x.lineTo(i,600);x.moveTo(0,i);x.lineTo(600,i);x.globalAlpha=1-clamp((v-65)/35);x.stroke()}
+ faces.forEach(([p,col],i)=>{const f=clamp((v-45-i*1.4)/14);path(p);x.globalAlpha=f;x.fillStyle=col;x.fill();x.globalAlpha=clamp(v/30*faces.length-i+3)*(1-f*.85);x.strokeStyle='#3D3A55';x.lineWidth=1.2;x.stroke()});
+ const m=clamp((v-25)/20)*(1-clamp((v-75)/20));x.globalAlpha=m;x.strokeStyle=x.fillStyle='#6E66A3';x.setLineDash([5,4]);
+ [[P(-150,185,0),P(160,185,0),'lot width'],[P(185,160,0),P(185,-130,0),'setback'],[P(-150,160,0),P(-150,160,215),'height']].forEach(([a,b,t])=>{x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();x.font='15px Manrope,sans-serif';x.textAlign='center';x.fillText(t,(a[0]+b[0])/2,(a[1]+b[1])/2+(t==='height'?-8:22))});
+ x.setLineDash([]);x.globalAlpha=1}
+const st=$('stage');let anim;
+st.oninput=()=>{cancelAnimationFrame(anim);render(+st.value)};
+addEventListener('resize',()=>render(+st.value));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)render(100);else{let t0;const go=t=>{t0??=t;const v=Math.min(100,(t-t0)/42);st.value=v;render(v);if(v<100)anim=requestAnimationFrame(go)};render(100);anim=requestAnimationFrame(go)}
+</script>
+
+</body>
+</html>
